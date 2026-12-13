@@ -54,7 +54,7 @@ def client(i, h, session=""):
         h,
         device_model="Gedeon Ai PC",
         system_version="Windows",
-        app_version="1.0",
+        app_version="1.1",
         connection_retries=1,
         request_retries=1,
         timeout=10,

@@ -6,9 +6,28 @@
 
 <p align="center">Search your chats, save selected files and dictate replies in English or Russian.<br>An unofficial Windows client built on the Telegram API. Bring your own AI assistant for analysis.</p>
 
-<p align="center"><a href="dist/04-Windows-Desk.zip"><img src="assets/get-en-0.svg" alt="Get Desk" width="24%"></a> <a href="docs/02-Gedeon-Ai-Windows.pdf"><img src="assets/get-en-1.svg" alt="PC guide · RU" width="24%"></a> <a href="docs/01-Dictator-Mac.pdf"><img src="assets/get-en-2.svg" alt="Mac guide · RU" width="24%"></a> <a href="dist/03-Agents.zip"><img src="assets/get-en-3.svg" alt="8 prompts · RU" width="24%"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/sotvorcov/gedeon-ai-desk/main/dist/04-Windows-Desk.zip"><img src="assets/get-en-0.svg" alt="Get Desk" width="24%"></a> <a href="docs/02-Gedeon-Ai-Windows.pdf"><img src="assets/get-en-1.svg" alt="PC guide · RU" width="24%"></a> <a href="docs/01-Dictator-Mac.pdf"><img src="assets/get-en-2.svg" alt="Mac guide · RU" width="24%"></a> <a href="https://raw.githubusercontent.com/sotvorcov/gedeon-ai-desk/main/dist/03-Agents.zip"><img src="assets/get-en-3.svg" alt="8 prompts · RU" width="24%"></a></p>
 
 <p align="center"><a href="docs/workflows.en.md">Mac setup and eight prompts in English</a>　·　<a href="Windows">Browse source</a>　·　<a href="SHA256SUMS.txt">SHA-256</a></p>
+
+## 💬 Who’s waiting for my reply?
+
+Try [workflow 6](docs/workflows.en.md) with a fictional example. Paste the following into your AI assistant. You can try it without a Telegram account.
+
+> It’s 4 pm. In A11 I wrote “I’ll send the quote by 3 pm today.” In B12 the customer said “I’ll send the measurements on Tuesday.” In C13 a customer asked “Does the price include installation?” There are no other messages. Who owes whom a reply? Flag what I should check first. Don’t invent terms or send anything.
+
+| Lead | Next turn | Next step |
+| --- | --- | --- |
+| A11 | Us, deadline passed an hour ago | Check sent mail for the quote. The chat alone cannot confirm delivery. |
+| C13 | Us | Check whether the quote includes installation before replying. |
+| B12 | Customer | Wait for the measurements on Tuesday. |
+
+**Draft for C13**<br>
+“Which version of the quote are you looking at? I’ll check whether it covers installation.”
+
+For your own work, open a group in Desk and give your assistant only the messages you have permission to share. On Windows you start the analysis yourself. Desk does not monitor chats on a schedule.
+
+**New in 1.1** · 📎 × 5 means a single article contains five attachments. Select the row and choose **Download selected** to save the cover and four documents together. The preview shows the text and button URLs without opening the links.
 
 ## 📥 Get ready for a meeting
 

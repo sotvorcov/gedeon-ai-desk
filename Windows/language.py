@@ -10,6 +10,7 @@ LANG = (
     else "ru"
 )
 EN = {
+    "До 20 файлов, каждый до 128 МБ.": "Select up to 20 files, each up to 128 MB.",
     "Диктовка": "Dictation",
     "Сначала запустите 03-Voice-Setup.cmd": "Run 03-Voice-Setup.cmd first.",
     "Вход": "Sign in",

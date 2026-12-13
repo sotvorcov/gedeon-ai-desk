@@ -8,6 +8,7 @@ from pathlib import Path
 
 from language import tr
 from telethon import errors, functions, types, utils
+from telethon.tl.custom.file import File
 
 from bridge import connect, private, seal
 
@@ -27,14 +28,65 @@ def clean(s):
     return name or "attachment.bin"
 
 
+def plain(value):
+    """Extract formatted text without opening links or executing actions."""
+    if isinstance(value, str):
+        return value
+    if value is None:
+        return ""
+    if isinstance(value, types.TextConcat):
+        return "".join(plain(part) for part in value.texts)
+    return plain(getattr(value, "text", None))
+
+
+def article_text(article):
+    lines = []
+    for block in article.blocks:
+        text = plain(getattr(block, "text", None))
+        if text:
+            lines.append(text)
+        for button in getattr(block, "buttons", None) or []:
+            url = getattr(getattr(button, "type", None), "url", "")
+            lines.append((plain(button) + " " + (url or "")).strip())
+    return "\n\n".join(lines)
+
+
+def attachments(m):
+    article = getattr(m, "rich_message", None)
+    if article:
+        documents = {d.id: d for d in article.documents or [] if isinstance(d, types.Document)}
+        photos = {p.id: p for p in article.photos or [] if isinstance(p, types.Photo)}
+        seen = set()
+        for block in article.blocks:
+            obj = None
+            if isinstance(block, types.PageBlockDocument):
+                obj = documents.get(block.document_id)
+            elif isinstance(block, types.PageBlockPhoto):
+                obj = photos.get(block.photo_id)
+            if obj is not None and (type(obj), obj.id) not in seen:
+                seen.add((type(obj), obj.id))
+                yield obj, File(obj), isinstance(obj, types.Photo)
+    elif m.file and (m.document or m.photo):
+        yield m, m.file, bool(m.photo)
+
+
+def filename(info):
+    return info.name or "media" + (info.ext or ".bin")
+
+
 def message(m):
+    article = getattr(m, "rich_message", None)
+    files = [info for _, info, _ in attachments(m)]
+    text = article_text(article) if article else m.raw_text or ""
+    if article and files:
+        text += "\n\n" + "\n".join(filename(f) for f in files)
     return {
         "id": m.id,
         "date": m.date.isoformat(),
         "group": m.grouped_id,
-        "text": m.raw_text or "",
-        "file": m.file.name or "media" + (m.file.ext or ".bin") if m.file else None,
-        "size": m.file.size if m.file else None,
+        "text": text.strip() if article else text,
+        "file": (f"📎 × {len(files)}" if article else filename(files[0])) if files else None,
+        "size": sum(f.size or 0 for f in files) if files else None,
         "views": m.views,
         "replies": getattr(m.replies, "replies", None),
     }
@@ -121,22 +173,31 @@ async def run(a):
             folder = Path(a.out).resolve()
             folder.mkdir(exist_ok=True, parents=True)
             out = []
-            for m in await c.get_messages(p, ids=a.ids):
-                if not m or not m.file or (not (m.document or m.photo)):
+            jobs = []
+            for m in await c.get_messages(p, ids=list(dict.fromkeys(a.ids))):
+                if not m:
                     continue
-                if m.file.size and m.file.size > 128 * 1024**2:
-                    raise ValueError("128 MB limit")
-                dest = folder / (str(m.id) + "_" + clean(message(m)["file"]))
-                if dest.exists():
-                    raise FileExistsError
+                for index, (media, info, photo) in enumerate(attachments(m), start=1):
+                    if len(jobs) >= 20 or (info.size or 0) > 128 * 1024**2:
+                        raise SystemExit(tr("До 20 файлов, каждый до 128 МБ."))
+                    prefix = f"{m.id}_{index:02}_" if media is not m else f"{m.id}_"
+                    dest = folder / (prefix + clean(filename(info)))
+                    if dest.exists() or dest.with_name(dest.name + ".part").exists():
+                        raise FileExistsError
+                    jobs.append((media, info, photo, dest))
+            for media, info, photo, dest in jobs:
                 temp = dest.with_name(dest.name + ".part")
-                with temp.open("xb") as f:
-                    await c.download_media(m, file=f)
-                if not temp.stat().st_size or (
-                    m.file.size and temp.stat().st_size != m.file.size and (not m.photo)
-                ):
-                    raise IOError("incomplete")
-                temp.rename(dest)
+                f = temp.open("xb")
+                try:
+                    with f:
+                        await c.download_media(media, file=f)
+                    size = temp.stat().st_size
+                    if not size or (not photo and info.size and size != info.size):
+                        raise IOError("incomplete")
+                    temp.rename(dest)
+                except BaseException:
+                    temp.unlink(missing_ok=True)
+                    raise
                 out.append({"file": dest.name, "bytes": dest.stat().st_size})
             return out
         if a.cmd == "send":
@@ -153,7 +214,7 @@ async def run(a):
             if any(
                 (
                     not f.is_file()
-                    or f.name.lower() in ("user.dat", ".env")
+                    or f.name.lower() in ("user.dat", "dialogs.dat", "voice.dat", "app-config.bin", ".env")
                     or f.suffix.lower() in (".session", ".key", ".pem")
                     for f in files
                 )
