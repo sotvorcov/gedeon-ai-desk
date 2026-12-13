@@ -214,7 +214,7 @@ async def run(a):
             if any(
                 (
                     not f.is_file()
-                    or f.name.lower() in ("user.dat", "dialogs.dat", "voice.dat", "app-config.bin", ".env")
+                    or f.name.lower() in ("user.dat", "dialogs.dat", "voice.dat", "digest.dat", "report.dat", "app-config.bin", ".env")
                     or f.suffix.lower() in (".session", ".key", ".pem")
                     for f in files
                 )

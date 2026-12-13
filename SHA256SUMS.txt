@@ -1,4 +1,4 @@
 3d677816c05af3f7bcec47ee671820fd7e82c9b3d86bbf672f58bf6ab9dd12c5  docs/01-Dictator-Mac.pdf
-48282168780b99d689a6bde0ca5e51d77bbe2a54712f95a24a95eea433fcda91  docs/02-Gedeon-Ai-Windows.pdf
+89d9b1f1c6483ea881bd952a0b12c1be088bc425e088cef39a172a131869325d  docs/02-Gedeon-Ai-Windows.pdf
 e828d57c3bffd558601eea149b1c31ccea9e51fb2dde5d901e4b94bda3665f72  dist/03-Agents.zip
-f4f5aad7a5d96836de4743b1a894ebee14f5550b1cb0dda5312152051a6f757a  dist/04-Windows-Desk.zip
+d927a20ac560a389c0b4a6e22bcfc01e3d4688776c5899c46e682b01b71d0686  dist/04-Windows-Desk.zip

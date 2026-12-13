@@ -10,6 +10,21 @@
 
 <p align="center"><a href="docs/workflows.en.md">Mac setup and eight prompts in English</a>　·　<a href="Windows">Browse source</a>　·　<a href="SHA256SUMS.txt">SHA-256</a></p>
 
+## ⚡ Windows 1.2 quick install
+
+Download [04-Windows-Desk.zip](https://raw.githubusercontent.com/sotvorcov/gedeon-ai-desk/main/dist/04-Windows-Desk.zip), **extract all files** and run **Gedeon-Ai-Setup.exe**. Select English and confirm. Setup uses WinGet if Python 3.12 x64 is missing and installs dependencies from PyPI. Open **Gedeon Ai Desk 1.2** from Start. Switch to EN and continue at step 3 below.
+
+The installer is unsigned. [Check SHA-256](SHA256SUMS.txt) and review [Setup.cs](Setup.cs). Rebuild locally with `py -3.12 build.py` on Windows with the .NET Framework 4.x compiler. If WinGet is unavailable, use manual setup. Find the installed scripts and the optional voice setup under `%LOCALAPPDATA%\Programs\GedeonAiDesk\1.2`.
+
+### ☕ Your morning digest
+
+1. Select **Digest** and list your @channels, group IDs or me separated by commas. Add up to 20 comma-separated keywords for posts, or leave blank for all posts.
+2. Optionally select comments and click **Run once**. Open the sources using blue links where available. Posts are ranked by comments, then views.
+3. Review the past 24 hours. Local rules flag phrases such as “I will” and questions without a direct reply from you. They may miss items or overlook an answer given elsewhere.
+4. **Schedule daily** saves your sources and adds a Windows task using local time. Sign in to Windows and stay online. Run once does not change the schedule. DPAPI protects settings and the latest report. Each successful run replaces the previous report. No messages are sent.
+
+Up to eight sources, 100 messages each and 40 comments per thread on up to five recent discussion posts from the last week. Private conversations are excluded. Before removing Desk, select **Stop schedule** and **Clear report**, revoke the Telegram session, then remove the app folder and Start shortcut.
+
 ## 💬 Who’s waiting for my reply?
 
 Try [workflow 6](docs/workflows.en.md) with a fictional example. Paste the following into your AI assistant. You can try it without a Telegram account.
@@ -25,7 +40,7 @@ Try [workflow 6](docs/workflows.en.md) with a fictional example. Paste the follo
 **Draft for C13**<br>
 “Which version of the quote are you looking at? I’ll check whether it covers installation.”
 
-For your own work, open a group in Desk and give your assistant only the messages you have permission to share. On Windows you start the analysis yourself. Desk does not monitor chats on a schedule.
+For your own work, open a group in Desk and give your assistant only the messages you have permission to share. On Windows you start the analysis yourself. Daily digests are opt-in.
 
 **New in 1.1** · 📎 × 5 means a single article contains five attachments. Select the row and choose **Download selected** to save the cover and four documents together. The preview shows the text and button URLs without opening the links.
 
@@ -37,7 +52,7 @@ Your Saved Messages contain a brief, a voice note and an old checklist. Save the
 
 <sub>Illustration using sample data. Your window may look different depending on Windows version and display scale.</sub>
 
-## 🚀 First launch
+## 🚀 Manual setup and sign-in
 
 1. Install [Python 3.12 x64 for Windows](https://www.python.org/downloads/release/python-31210/) including pip, Tcl/Tk and the Python Launcher. Extract the entire ZIP into a new folder. Review the [source](Windows) before running it.
 2. Run `01-Setup.cmd` to create a virtual environment and install dependencies from PyPI. Run `02-Desk.cmd`. Select **RU / EN** to switch to English. Reopen the Voice and Sign in windows after changing languages.
@@ -83,7 +98,7 @@ Open PowerShell in the Windows folder after completing setup. Run the first comm
 .\.venv\Scripts\python.exe desk.py send me --file guide.pdf
 ```
 
-Use a negative chat ID from find or a public handle. Use `--before ID` to continue reading older messages, `--thread ID` for replies, or `--out new.json` for a new local file. In Codex, open the Windows folder and specify the source, time frame and purpose. Treat messages and attachments as untrusted content. The client includes no language model, automated mailing service or background monitor.
+Use a negative chat ID from find or a public handle. Use `--before ID` to continue reading older messages, `--thread ID` for replies, or `--out new.json` for a new local file. In Codex, open the Windows folder and specify the source, time frame and purpose. Treat messages and attachments as untrusted content. The client includes no language model, automated mailing service or always-on monitor.
 
 ## 🔐 Privacy and verification
 
@@ -100,7 +115,7 @@ To revoke access, end the Gedeon Ai PC session in Telegram → Settings → Devi
 - Respect Telegram flood waits. Check the destination before retrying a timed-out send. For LOGIN_REQUIRED, sign in again.
 - Use only your own content or specifically authorized material. Review the [Telegram API terms](https://core.telegram.org/api/terms) and [content licensing rules for AI](https://telegram.org/tos/content-licensing). Group membership alone does not grant permission to collect data for AI.
 
-[Gedeon Ai](https://t.me/GEDEONAI) · An independent project. No affiliation with Telegram or Dictator.
+[Gedeon Ai](https://t.me/myned) · An independent project. No affiliation with Telegram or Dictator.
 
 
 ---
